@@ -1,0 +1,42 @@
+export const initialState = {
+  user: null,
+  isAuthenticated: false,
+  loading: true,
+  error: null,
+};
+
+export function authReducer(state, action) {
+  switch (action.type) {
+    case 'LOGIN_START':
+      return { ...state, loading: true, error: null };
+    case 'LOGIN_SUCCESS':
+      return { 
+        ...state, 
+        user: action.payload, 
+        isAuthenticated: true, 
+        loading: false,
+        error: null 
+      };
+    case 'LOGIN_FAILURE':
+      return { 
+        ...state, 
+        user: null, 
+        isAuthenticated: false, 
+        loading: false, 
+        error: action.payload 
+      };
+    case 'LOGOUT':
+      return { 
+        ...state, 
+        user: null, 
+        isAuthenticated: false, 
+        loading: false 
+      };
+    case 'SET_LOADING':
+      return { ...state, loading: action.payload };
+    case 'CLEAR_ERROR':
+      return { ...state, error: null };
+    default:
+      return state;
+  }
+}
